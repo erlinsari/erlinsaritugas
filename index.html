@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erlin Sari Ramadhani - Data Science Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ec4899;
+  --primary-dark: #db2777;
+  --secondary: #3b82f6;
+  --accent: #a855f7;
+  --dark: #1e293b;
+  --text: #1f2937;
+  --text-light: #64748b;
+  --bg: #fef3f8;
+  --card: #ffffff;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Animated Background */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, #fef3f8 0%, #ede9fe 50%, #dbeafe 100%);
+  opacity: 0.7;
+}
+
+.floating-shapes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 50%;
+  opacity: 0.08;
+  animation: float 25s infinite ease-in-out;
+}
+
+.shape:nth-child(1) {
+  width: 350px;
+  height: 350px;
+  top: 5%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.shape:nth-child(2) {
+  width: 250px;
+  height: 250px;
+  top: 50%;
+  right: 10%;
+  animation-delay: 4s;
+}
+
+.shape:nth-child(3) {
+  width: 200px;
+  height: 200px;
+  bottom: 15%;
+  left: 15%;
+  animation-delay: 8s;
+}
+
+.shape:nth-child(4) {
+  width: 180px;
+  height: 180px;
+  top: 70%;
+  right: 25%;
+  animation-delay: 12s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(30px, -40px) rotate(90deg); }
+  50% { transform: translate(-20px, -80px) rotate(180deg); }
+  75% { transform: translate(-40px, -40px) rotate(270deg); }
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 20px;
+  z-index: 1000;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 18px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 24px rgba(236, 72, 153, 0.15);
+  border: 1px solid rgba(236, 72, 153, 0.1);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.3s;
+  border-radius: 2px;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 100px;
+  min-height: 85vh;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-content .subtitle {
+  font-size: 26px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.hero-content .npm {
+  font-size: 18px;
+  color: var(--text-light);
+  margin-bottom: 28px;
+  font-weight: 600;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.tag {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+  transition: all 0.3s;
+}
+
+.tag:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 36px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-block;
+  font-size: 16px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.45);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: 0 4px 16px rgba(236, 72, 153, 0.15);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.hero-visual {
+  position: relative;
+  height: 550px;
+}
+
+.visual-card {
+  position: absolute;
+  background: white;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  animation: cardFloat 5s infinite ease-in-out;
+  border: 2px solid rgba(236, 72, 153, 0.1);
+}
+
+.visual-card:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: 300px;
+  animation-delay: 0s;
+}
+
+.visual-card:nth-child(2) {
+  top: 140px;
+  right: 0;
+  width: 260px;
+  animation-delay: 1.5s;
+}
+
+.visual-card:nth-child(3) {
+  bottom: 0;
+  left: 50px;
+  width: 280px;
+  animation-delay: 3s;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.visual-card h3 {
+  font-size: 18px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.visual-card p {
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+/* Section */
+.section {
+  margin-bottom: 100px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-header h2 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-header p {
+  font-size: 20px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Research Cards */
+.research-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.research-card {
+  background: white;
+  border-radius: 28px;
+  padding: 44px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(236, 72, 153, 0.1);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.research-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(236, 72, 153, 0.2);
+  border-color: var(--primary);
+}
+
+.research-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  border-radius: 28px 28px 0 0;
+}
+
+.research-header {
+  display: flex;
+  align-items: start;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.research-icon {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+}
+
+.research-title h3 {
+  font-size: 30px;
+  color: var(--dark);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.research-subtitle {
+  color: var(--text-light);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.research-description {
+  background: linear-gradient(135deg, #fef3f8, #ede9fe);
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  border-left: 4px solid var(--primary);
+  line-height: 1.8;
+}
+
+.research-description strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.research-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.meta-item {
+  background: linear-gradient(135deg, #fef3f8, #ede9fe);
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(236, 72, 153, 0.1);
+  transition: all 0.3s;
+}
+
+.meta-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.15);
+}
+
+.meta-item strong {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.meta-item p {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* SWOT Grid */
+.swot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.swot-card {
+  background: white;
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(236, 72, 153, 0.1);
+}
+
+.swot-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.swot-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(236, 72, 153, 0.2);
+  border-color: var(--primary);
+}
+
+.swot-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.swot-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+}
+
+.swot-header h3 {
+  font-size: 26px;
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.swot-card ul {
+  list-style: none;
+}
+
+.swot-card li {
+  padding: 14px 0;
+  padding-left: 32px;
+  position: relative;
+  color: var(--text);
+  border-bottom: 1px solid #f1f5f9;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+.swot-card li:last-child {
+  border-bottom: none;
+}
+
+.swot-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+/* Porter Analysis */
+.porter-container {
+  display: grid;
+  gap: 20px;
+}
+
+.porter-item {
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+  border: 2px solid rgba(236, 72, 153, 0.1);
+}
+
+.porter-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 12px 40px rgba(236, 72, 153, 0.2);
+}
+
+.porter-header {
+  padding: 28px 36px;
+  background: linear-gradient(135deg, #fef3f8, #ede9fe);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s;
+}
+
+.porter-header:hover {
+  background: linear-gradient(135deg, #fce7f3, #ddd6fe);
+}
+
+.porter-title {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.porter-number {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
+}
+
+.porter-title h3 {
+  font-size: 20px;
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.porter-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  transition: transform 0.3s;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+.porter-item.active .porter-toggle {
+  transform: rotate(180deg);
+}
+
+.porter-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.porter-content-inner {
+  padding: 32px 36px;
+  background: white;
+  color: var(--text);
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+.porter-content-inner strong {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.porter-item.active .porter-content {
+  max-height: 700px;
+}
+
+/* Seminar Grid */
+.seminar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.participant-card {
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+  border: 2px solid rgba(236, 72, 153, 0.1);
+}
+
+.participant-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(236, 72, 153, 0.2);
+  border-color: var(--primary);
+}
+
+.participant-avatar {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+}
+
+.participant-name {
+  font-weight: 700;
+  color: var(--dark);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.participant-topic {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 50px 20px;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  opacity: 0.9;
+}
+
+.footer-links a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.footer-text {
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+.footer-npm {
+  margin-top: 8px;
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-visual {
+    display: none;
+  }
+  
+  .swot-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-links {
+    gap: 20px;
+  }
+  
+  .hero-content h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+  
+  .hero-content h1 {
+    font-size: 36px;
+  }
+  
+  .section-header h2 {
+    font-size: 36px;
+  }
+  
+  .research-card {
+    padding: 28px;
+  }
+  
+  .swot-card {
+    padding: 24px;
+  }
+}
+
+/* Accordion Seminar Styles */
+.accordion-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.accordion-item {
+  border: 2px solid rgba(236, 72, 153, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.accordion-header {
+  padding: 18px 24px;
+  cursor: pointer;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fdf2f8, #ede9fe);
+  color: var(--dark);
+  position: relative;
+}
+
+.accordion-header::after {
+  content: '+';
+  position: absolute;
+  right: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+.accordion-item.active .accordion-header::after {
+  content: '-';
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 24px;
+  background: #fff;
+}
+
+.accordion-content p {
+  margin: 16px 0;
+  color: var(--text);
+}
+.accordion-item.active .accordion-content {
+  max-height: 200px;
+  padding-bottom: 16px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<div class="floating-shapes">
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+</div>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">📊 Erlin SR</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#swot">SWOT</a></li>
+      <li><a href="#porter">Porter</a></li>
+      <li><a href="#seminar">Seminar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  
+  <!-- Hero Section (Data Diri) -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Erlin Sari Ramadhani</h1>
+      <p class="subtitle">Data Scientist | ML Engineer</p>
+      <p class="npm">NPM: 2315061056</p>
+      <p class="npm">Teknik Informatika - Universitas Lampung</p>
+      <div class="hero-tags">
+      <p style="margin-top:20px; color:#475569; font-size:16px; max-width:600px;">Berfokus pada bidang <strong>Data Analyst & Data Scientist</strong> dengan kompetensi analisis data, pemodelan prediktif, serta penguasaan Python, R, SQL, dan Cloud Computing. Siap mengaplikasikan ilmu pada penelitian akademik dan kasus nyata industri.</p>
+        <span class="tag">🎓 Teknik Informatika</span>
+        <span class="tag">🐍 Python & R</span>
+        <span class="tag">📊 Data Analysis</span>
+        <span class="tag">🤖 Machine Learning</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#swot" class="btn btn-secondary">SWOT</a>
+        <a href="#porter" class="btn btn-primary">Porter</a>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="visual-card">
+        <div class="visual-icon">📊</div>
+        <h3>Data Analysis</h3>
+        <p>Python, R, SQL Expert</p>
+      </div>
+      <div class="visual-card">
+        <div class="visual-icon">🤖</div>
+        <h3>Machine Learning</h3>
+        <p>Predictive Modeling</p>
+      </div>
+      <div class="visual-card">
+        <div class="visual-icon">☁️</div>
+        <h3>Cloud Computing</h3>
+        <p>AWS, Google Cloud</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SWOT Analysis -->
+  <section id="swot" class="section">
+    <div class="section-header">
+      <h2>SWOT Analysis</h2>
+      <p>Analisis Strengths, Weaknesses, Opportunities, dan Threats</p>
+    </div>
+
+    <div class="swot-grid">
+      <!-- Strengths -->
+      <div class="swot-card">
+        <div class="swot-header">
+          <div class="swot-icon">💪</div>
+          <h3>Strengths</h3>
+        </div>
+        <ul>
+          <li>Analisis data end-to-end (eksplorasi, visualisasi, prediksi).</li>
+          <li>Dasar statistika &amp; algoritma kuat untuk riset/skripsi.</li>
+        </ul>
+      </div>
+
+      <!-- Weaknesses -->
+      <div class="swot-card">
+        <div class="swot-header">
+          <div class="swot-icon">⚠️</div>
+          <h3>Weaknesses</h3>
+        </div>
+        <ul>
+          <li>Pengalaman industri terbatas: perlu proyek nyata.</li>
+          <li>Infrastruktur dataset besar masih perlu ditingkatkan.</li>
+        </ul>
+      </div>
+
+      <!-- Opportunities -->
+      <div class="swot-card">
+        <div class="swot-header">
+          <div class="swot-icon">🌱</div>
+          <h3>Opportunities</h3>
+        </div>
+        <ul>
+          <li>Permintaan data scientist meningkat lintas sektor.</li>
+          <li>Big Data &amp; Cloud membuka peluang riset &amp; implementasi.</li>
+        </ul>
+      </div>
+
+      <!-- Threats -->
+      <div class="swot-card">
+        <div class="swot-header">
+          <div class="swot-icon">⛔</div>
+          <h3>Threats</h3>
+        </div>
+        <ul>
+          <li>Persaingan lulusan tinggi di bidang data.</li>
+          <li>Perubahan tools cepat → perlu update skill terus-menerus.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTER (Ditambahkan setelah SWOT) -->
+  <section id="porter" class="section">
+    <div class="section-header">
+      <h2>Analisis Porter (Five Forces)</h2>
+      <p>Lingkungan Data Science &amp; Data Analysis untuk Mahasiswa/Tim</p>
+    </div>
+
+    <div class="porter-container">
+
+      <!-- 1. Threat of New Entrants -->
+      <div class="porter-item">
+        <div class="porter-header">
+          <div class="porter-title">
+            <div class="porter-number">1</div>
+            <h3>Threat of New Entrants – Ancaman Pendatang Baru</h3>
+          </div>
+          <div class="porter-toggle">▼</div>
+        </div>
+        <div class="porter-content">
+          <div class="porter-content-inner">
+            Banyak mahasiswa/profesional mulai mempelajari data science lewat kursus terbuka dan komunitas, sehingga persaingan meningkat. Namun, untuk benar-benar kompetitif tetap dibutuhkan <strong>kemampuan teknis yang dalam</strong> dan <strong>portofolio proyek</strong> yang kuat. Ini menjadi pengingat untuk menambah pengalaman praktis, tidak hanya teori.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Bargaining Power of Suppliers -->
+      <div class="porter-item">
+        <div class="porter-header">
+          <div class="porter-title">
+            <div class="porter-number">2</div>
+            <h3>Bargaining Power of Suppliers – Kekuatan Tawar Pemasok</h3>
+          </div>
+          <div class="porter-toggle">▼</div>
+        </div>
+        <div class="porter-content">
+          <div class="porter-content-inner">
+            “Pemasok” dapat dimaknai sebagai <strong>perusahaan/organisasi penyedia peluang kerja/riset</strong>. Kekuatan tawarnya tinggi karena mereka bebas memilih kandidat terbaik. Ekspektasi pasar adalah analisis yang <strong>akurat, cepat, dan relevan dengan industri</strong>. Karena itu, perlu peningkatan <em>problem-solving</em>, praktik standar industri, dan kesiapan etika/komunikasi profesional.
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Bargaining Power of Buyers -->
+      <div class="porter-item">
+        <div class="porter-header">
+          <div class="porter-title">
+            <div class="porter-number">3</div>
+            <h3>Bargaining Power of Buyers – Kekuatan Tawar Pengguna/Jasa</h3>
+          </div>
+          <div class="porter-toggle">▼</div>
+        </div>
+        <div class="porter-content">
+          <div class="porter-content-inner">
+            Akses tools analisis (Python, R, SQL, Cloud) luas, namun ada dominasi vendor besar seperti <strong>AWS, Google Cloud, Microsoft Azure</strong>. Mahasiswa perlu terbiasa pada ekosistem ini, sekaligus fleksibel di berbagai platform agar memiliki <strong>nilai pembeda</strong> saat bersaing.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Threat of Substitutes -->
+      <div class="porter-item">
+        <div class="porter-header">
+          <div class="porter-title">
+            <div class="porter-number">4</div>
+            <h3>Threat of Substitutes – Ancaman Produk Pengganti</h3>
+          </div>
+          <div class="porter-toggle">▼</div>
+        </div>
+        <div class="porter-content">
+          <div class="porter-content-inner">
+            AutoML dan BI tools semakin canggih, tetapi <strong>penalaran manusia</strong> tetap krusial untuk memilih model, membaca hasil, dan menginterpretasi dampak bisnis. Ini peluang untuk berperan sebagai <strong>pengambil keputusan</strong> yang tak mudah digantikan mesin.
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Industry Rivalry -->
+      <div class="porter-item">
+        <div class="porter-header">
+          <div class="porter-title">
+            <div class="porter-number">5</div>
+            <h3>Industry Rivalry – Persaingan Industri</h3>
+          </div>
+          <div class="porter-toggle">▼</div>
+        </div>
+        <div class="porter-content">
+          <div class="porter-content-inner">
+            Persaingan sangat tinggi: banyak lulusan baru dan layanan data science dari perusahaan besar. Solusinya adalah <strong>mengasah skill berkelanjutan</strong> lewat skripsi relevan, kerja praktik, dan proyek kreatif yang menunjukkan kompetensi teknis &amp; portofolio nyata.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RECAP Rencana Penelitian (ditambahkan SESUDAH Porter tanpa mengubah bagian awal) -->
+  
+  <section id="research" class="section">
+    <div class="section-header">
+      <h2>Rencana Penelitian Tugas Akhir</h2>
+      <p>Judul Skripsi dan Kerja Praktik</p>
+    </div>
+    <div class="research-grid">
+
+      <!-- Skripsi 1 -->
+      <div class="research-card">
+        <div class="research-header">
+          <div class="research-icon">📑</div>
+          <div class="research-title">
+            <h3>Judul Skripsi 1</h3>
+            <p class="research-subtitle">Prediksi Pengajuan & Rekomendasi Surat Akademik</p>
+          </div>
+        </div>
+        <div class="research-description">
+          <p><strong>Judul:</strong> Prediksi Jumlah Pengajuan, Waktu Penyelesaian, dan Rekomendasi Surat Akademik Menggunakan Algoritma Machine Learning</p>
+        </div>
+        <div class="research-meta">
+          <div class="meta-item"><strong>Metode</strong><p>Supervised Learning, Evaluasi Akurasi</p></div>
+          <div class="meta-item"><strong>Tools</strong><p>Python, Scikit-Learn, Pandas</p></div>
+          <div class="meta-item"><strong>Nilai</strong><p>Efisiensi proses administrasi</p></div>
+        </div>
+      </div>
+
+      <!-- Skripsi 2 -->
+      <div class="research-card">
+        <div class="research-header">
+          <div class="research-icon">🛒</div>
+          <div class="research-title">
+            <h3>Judul Skripsi 2</h3>
+            <p class="research-subtitle">Prediksi Permintaan & Analisis Profitabilitas</p>
+          </div>
+        </div>
+        <div class="research-description">
+          <p><strong>Judul:</strong> Prediksi Permintaan Produk dan Analisis Profitabilitas Penjualan Menggunakan Algoritma Machine Learning</p>
+        </div>
+        <div class="research-meta">
+          <div class="meta-item"><strong>Metode</strong><p>Time Series, CRISP-DM</p></div>
+          <div class="meta-item"><strong>Tools</strong><p>Prophet, XGBoost, Tableau</p></div>
+          <div class="meta-item"><strong>Dampak</strong><p>Optimasi persediaan & pricing</p></div>
+        </div>
+      </div>
+
+      <!-- Kerja Praktik -->
+      <div class="research-card">
+        <div class="research-header">
+          <div class="research-icon">💻</div>
+          <div class="research-title">
+            <h3>Judul Kerja Praktik</h3>
+            <p class="research-subtitle">Dashboard Analitik Surat Akademik</p>
+          </div>
+        </div>
+        <div class="research-description">
+          <p><strong>Judul:</strong> Implementasi Dashboard Analitik Pengajuan dan Penyelesaian Surat Akademik Berbasis Business Intelligence Tools</p>
+        </div>
+        <div class="research-meta">
+          <div class="meta-item"><strong>Metode</strong><p>Business Intelligence Development</p></div>
+          <div class="meta-item"><strong>Tools</strong><p>Power BI / Tableau</p></div>
+          <div class="meta-item"><strong>Nilai</strong><p>Monitoring & visualisasi data administrasi</p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  
+  
+  <!-- Seminar (Accordion Style with Full Titles) -->
+  <section id="seminar" class="section">
+    <div class="section-header">
+      <h2>Rencana Seminar</h2>
+      <p>Daftar rekan & judul seminar.</p>
+    </div>
+
+    <div class="accordion-container">
+
+      <div class="accordion-item">
+        <div class="accordion-header">Zahra Aulia N</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Evaluasi Penerapan Keamanan Informasi pada Sistem Informasi Akademik Universitas Lampung Berdasarkan ISO/IEC 27001</li>
+            <li>Analisis Risiko Keamanan Informasi pada Sistem Informasi Akademik Universitas Lampung Menggunakan Framework COBIT 5</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Tri Septiani</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Implementasi Metode Agile untuk Sistem Arsip Digital dan Tracking Status Sertifikat Tanah Berbasis Web pada Kantor Pertanahan Kabupaten Lampung Timur</li>
+            <li>Rancang Bangun Sistem Informasi Pertanahan Terintegrasi Berbasis Web dengan Fitur Tracking dan Dashboard Visualisasi Data Menggunakan Metode Agile (Studi Kasus: Kantor Pertanahan Kabupaten Lampung Timur)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Eugenia Grasella M.</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Implementasi Data Mining dengan Metode Decision Tree dalam Evaluasi Kelayakan Kredit Nasabah</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Dhini Vadila S.</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Implementasi Sistem Antrian Online Berbasis Web untuk Layanan Perbankan</li>
+            <li>Pengembangan Sistem Antrian Online Berbasis Web dan Mobile untuk Layanan Perbankan Menggunakan Metode Waterfall</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Luthfi Muthathohirin</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Penerapan Artificial Intelligence untuk Prediksi Hasil Panen Padi Berdasarkan Data Cuaca dan Kualitas Tanah</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Dhimas Faqih</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Desain dan Implementasi Progressive Web Application untuk Monitoring Progres Kerja Praktik Mahasiswa dengan Integrasi Dashboard dan Laporan Digital</li>
+            <li>Pengembangan Sistem Informasi Manajemen Arsip Surat pada Kantor Pemerintahan Daerah Krui</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Gerhana Malik Ibrahim</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Rancang Bangun Aplikasi Monitoring Kesehatan Mental Mahasiswa Berbasis Mobile dengan Metode Mood Tracking</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Hafiz Asyifa</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Studi Komparatif Penggunaan Light Mode vs. Dark Mode terhadap Keterbacaan Teks (Readability) dan Tingkat Kelelahan Mata Pengguna</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Alya Ananda Putri</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Pengembangan Front-End Website U Marketplace sebagai Platform E-Commerce Mahasiswa Universitas Lampung</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">Andi Muhammad Daffa</div>
+        <div class="accordion-content">
+          <ul>
+            <li>Rancang Bangun Sistem Informasi Manajemen Startup dengan Metode Waterfall dan Analisis Business Model Canva</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    
+</div>
+
+
+
+<footer style="background:linear-gradient(135deg, #f596c5, #e88eb6); color:white; padding:30px 20px; text-align:center; margin-top:80px;">
+  <p style="font-weight:500; margin-bottom:6px;">© 2025 Erlin Sari Ramadhani • Fakultas Teknik - Universitas Lampung</p>
+  <p style="opacity:0.9; font-weight:400;">NPM: 2315061056 | Program Studi Teknik Informatika</p>
+   <p style="opacity:0.9; font-weight:400;">erlinsariramadhanii@gmail.com</p>
+</footer>
+
+
+
+<script>
+// Toggle Porter items
+document.querySelectorAll('.porter-header').forEach(function(header){
+  header.addEventListener('click', function(){
+    const item = header.closest('.porter-item');
+    item.classList.toggle('active');
+  });
+});
+
+// Accordion Toggle
+document.querySelectorAll('.accordion-header').forEach(function(header) {
+  header.addEventListener('click', function() {
+    const item = header.parentElement;
+    item.classList.toggle('active');
+  });
+});
+
+</script>
+
+</body>
+</html>
